@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITM 330 — Syllabus — Spring 2027</title>
+<style>
+:root{--blue:#1565c0;--blue-dark:#0d3c78;--red:#c62828;--green:#2e7d32;--amber:#f9a825;--text:#1a1a1a;--muted:#555;--line:#d9d9d9}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;padding:32px 4vw;max-width:none;width:100%;margin:0;color:var(--text);background:#fff}h1{font-size:2rem;line-height:1.2;margin:0 0 10px}h2{font-size:1.42rem;margin-top:2.4rem;padding-bottom:7px;border-bottom:3px solid var(--blue);color:var(--blue-dark)}h3{font-size:1.16rem;margin-top:1.7rem;color:#222}.meta{color:var(--muted);margin:2px 0}.meta strong{color:#111}hr{border:0;border-top:1px solid var(--line);margin:2.2rem 0}a{color:var(--blue)}ul,ol{padding-left:1.45rem}li{margin:5px 0}code{background:#f3f3f3;padding:1px 6px;border-radius:4px;font-size:.92em}.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:1rem}table{width:100%;border-collapse:collapse;margin:.8rem 0}th,td{padding:8px 10px;border:1px solid #ddd;text-align:left;vertical-align:top}th{background:#f3f6fb}.headshot{width:160px;max-width:100%;border-radius:10px;display:block;margin:12px 0;box-shadow:0 8px 22px rgba(0,0,0,.18)}.callout{padding:16px 20px;border-radius:10px;margin:22px 0;border-left:8px solid;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.26)}.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}.mandatory{background:#fdecea;border-color:var(--red);color:#701515}.warn{background:#fff8e1;border-color:var(--amber);color:#6d5200}.info{background:#e8f5e9;border-color:var(--green);color:#183f1d}.book{background:#e3f2fd;border-color:var(--blue);color:var(--blue-dark)}.grade-table{text-align:center}.due-date-intro{margin:.35rem 0 1rem;color:var(--muted)}.due-date-block{margin:1.4rem 0 2rem}.due-date-block h4{margin:.5rem 0 .6rem;color:var(--blue-dark);font-size:1.08rem}.due-table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 18px rgba(13,60,120,.10)}.due-table th{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark);font-weight:700}.due-table td{border-color:#e2e8f0}.due-table tbody tr:nth-child(even){background:#f8fafc}.due-table td:first-child{width:72px;text-align:center;font-weight:700}.due-table .bonus-row{background:#fff8e1!important}.bonus-badge{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;background:#ffe082;color:#5d4300;font-size:.78em;font-weight:800;letter-spacing:.02em;text-transform:uppercase}.grade-green{background:#e8f5e9;font-weight:600}.grade-yellow{background:#fff8e1;font-weight:600}.grade-red{background:#fdecea;font-weight:600}footer{margin-top:2.8rem;padding-top:1rem;border-top:1px solid #ddd;color:var(--muted);font-size:.95rem}@media(max-width:640px){body{padding:16px}h1{font-size:1.55rem}.callout{box-shadow:0 8px 22px rgba(0,0,0,.24)}}
+
+/* Syllabus section navigation, contained in this standalone HTML. */
+:root{--syllabus-nav-height:9rem}
+html{scroll-padding-top:calc(var(--syllabus-nav-height) + 1rem)}
+.syllabus-nav{position:sticky;top:0;z-index:10;margin:1.5rem -1vw 0;padding:.65rem 1vw;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(13,60,120,.12)}
+.syllabus-nav summary{cursor:pointer;font-weight:700;color:var(--blue-dark);padding:.4rem}
+.syllabus-nav ul{display:flex;flex-wrap:wrap;gap:.3rem .5rem;list-style:none;padding:0;margin:0}
+.syllabus-nav li{margin:0}
+.syllabus-nav a{display:block;padding:.4rem .65rem;border-radius:6px;text-decoration:none;font-size:.9rem;line-height:1.4}
+.syllabus-nav a:hover{background:#e3f2fd;text-decoration:underline}
+.syllabus-nav a:focus-visible,.syllabus-nav summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.syllabus-nav .nav-priority{background:#eef4fc;font-weight:700}
+@media(min-width:901px){.syllabus-nav summary{display:none}}
+@media(max-width:900px){
+  .syllabus-nav{margin:1rem 0 0;padding:.35rem .5rem}
+  .syllabus-nav details[open] ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:60vh;overflow-y:auto;padding:.5rem 0}
+  .syllabus-nav a{padding:.6rem .5rem}
+}
+@media print{.syllabus-nav{display:none}html{scroll-padding-top:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>BITM 330: Improving Business Performance with Information Technologies</h1>
+<p class="meta"><strong>Course Credits:</strong> 3</p>
+<p class="meta"><strong>Semester:</strong> Spring 2027</p>
+<p class="meta"><strong>Last Updated:</strong> November 28, 2026</p>
+</header>
+<nav class="syllabus-nav" aria-label="Syllabus sections">
+<details open>
+<summary>Jump to section</summary>
+<ul>
+<li><a href="#s8" class="nav-priority">Schedule</a></li>
+<li><a href="#s7-due-dates" class="nav-priority">Due dates</a></li>
+<li><a href="#s1">General information</a></li>
+<li><a href="#s2">Instructor & TAs</a></li>
+<li><a href="#s3">Communication & support</a></li>
+<li><a href="#s4">Course description</a></li>
+<li><a href="#s5">Learning objectives</a></li>
+<li><a href="#s6">Materials & technology</a></li>
+<li><a href="#s7">Grading</a></li>
+<li><a href="#s9">University policies</a></li>
+<li><a href="#s9-ai">AI policy</a></li>
+<li><a href="#s10">Business analytics certificate</a></li>
+<li><a href="#s11">Career services</a></li>
+<li><a href="#s12">Important note</a></li>
+</ul>
+</details>
+</nav>
+
+<hr>
+
+<h2 id="s1">1. General Information</h2>
+<div class="table-responsive"><table><tbody>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td><strong>Course</strong></td><td>BITM 330 Imp. Bus. Perf. with IT</td></tr>
+<tr><td><strong>Class Numbers</strong></td><td><strong>2832:</strong> In person<br><strong>9086:</strong> Fully online (100%), asynchronous</td></tr>
+<tr><td><strong>Prerequisites</strong></td><td>BITM 215 and AMAT 108 (or equivalent)</td></tr>
+<tr><td><strong>Learning Management System</strong></td><td>Brightspace</td></tr>
+<tr><td><strong>Lecture Location</strong></td><td>Lecture Center 7 for class 2832</td></tr>
+<tr><td><strong>Lecture Times</strong></td><td><strong>Class 2832:</strong> Tuesdays and Thursdays, 4:30–5:50 PM<br><strong>Class 9086:</strong> Fully online, asynchronous</td></tr>
+<tr><td><strong>Zoom / Online Access</strong></td><td><a href="https://albany.zoom.us/j/86362434967?pwd=VQGQMbc18tQQ1YjAvOCXGTCeWeYY8S.1">Join the BITM 330 Zoom room</a>. This is the standing Zoom link for online class sessions and virtual office hours.</td></tr>
+</tbody></table></div>
+
+<h3 id="s1-1">1.1 Lectures</h3>
+<p><strong>Class 2832</strong> meets in <strong>Lecture Center 7</strong> on Tuesdays and Thursdays from <strong>4:30–5:50 PM</strong>. <strong>Class 9086</strong> is fully online and asynchronous, unless otherwise instructed. It is open only to students enrolled in the fully online Business Administration major.</p>
+<div class="callout mandatory"><p><strong>Attendance is mandatory.</strong> Attendance is taken every session using an online Brightspace attendance form.</p></div>
+<p>Attendance is about more than showing up. Your <strong>participation grade</strong> reflects participation and engagement in addition to attendance. Students are encouraged to engage in ways that support their learning, including asking questions, responding to questions, participating in activities, and using the online chat when applicable.</p>
+<p><strong>Some classes will be held online</strong>, especially sessions focused on hands-on practice. You will receive an announcement ahead of time, and online sessions are also marked in the <a href="#s8">Course Schedule</a>.</p>
+<p><strong>If a class is online, the same participation and engagement rules apply.</strong> Log in from a computer when possible. Cameras are encouraged because they can support interaction, but you may also participate through discussion, audio, chat, and course activities.</p>
+<div class="callout info"><p><strong>Attendance questions:</strong> Use the Brightspace attendance form for routine attendance reporting. If you have a private, unusual, or unresolved attendance issue, you may email me or discuss it during office hours.</p></div>
+
+<h3 id="s1-2">1.2 Lab Sections</h3>
+<p>Labs meet weekly in person, from the first day of classes, <strong>Wednesday, January 20</strong>, through the last day of classes, <strong>Tuesday, May 4</strong>. Labs do not meet during Spring Break (March 13–19). Each lab session is 55 minutes. Labs are due <strong>Mondays by 11:59 PM</strong> unless the lab instructions say otherwise. Register for one section:</p>
+<div class="callout info"><p><strong>Lab attendance is not required, but it is highly recommended.</strong> Labs are where you work on projects and receive hands-on help with course material.</p></div>
+<div class="callout info"><p><strong>You may attend any lab section, including more than one.</strong> You are welcome to attend a different lab from the section for which you are officially registered.</p></div>
+<div class="callout book">
+<p><strong>Start with the TAs for routine lab questions; they will usually get you the fastest answer.</strong> This includes questions about lab instructions, files, submissions, grading, or technical problems:</p>
+<ul><li><strong>Naomi H. Campbell:</strong> <a href="mailto:nhcampbell@albany.edu">nhcampbell@albany.edu</a></li><li><strong>Asfaria Akter:</strong> <a href="mailto:aakter@albany.edu">aakter@albany.edu</a></li></ul>
+<p>If a TA cannot resolve the issue, I will help. You may also contact me directly about a final grading decision or a private matter.</p>
+</div>
+<div class="table-responsive"><table><tbody>
+<tr><th>Lab #</th><th>Day</th><th>Time</th><th>Room</th></tr>
+<tr><td>4457</td><td>Monday</td><td>10:35–11:30 AM</td><td>Massry School of Business 119</td></tr><tr><td>4460</td><td>Monday</td><td>3:00–3:55 PM</td><td>Taconic B021</td></tr><tr><td>4462</td><td>Monday</td><td>4:30–5:25 PM</td><td>Taconic B021</td></tr><tr><td>4458</td><td>Wednesday</td><td>10:35–11:30 AM</td><td>Massry School of Business 119</td></tr><tr><td>4461</td><td>Wednesday</td><td>3:00–3:55 PM</td><td>Massry School of Business 119</td></tr><tr><td>4696</td><td>Wednesday</td><td>4:30–5:25 PM</td><td>Massry School of Business 119</td></tr><tr><td>4459</td><td>Friday</td><td>10:35–11:30 AM</td><td>Massry School of Business 119</td></tr>
+</tbody></table></div>
+<hr>
+
+<h2 id="s2">2. Instructor Information</h2>
+<p><strong>Dr. Nim Dvir</strong></p>
+<p><img class="headshot" alt="Dr. Nim Dvir" src="https://res.cloudinary.com/dkndq6lyz/image/upload/v1788987705/Database-book/00-general/headshot2025_xl5jz9.jpg"></p>
+<ul><li><strong>University Profile:</strong> <a href="https://www.albany.edu/business/faculty/nim-dvir">albany.edu/business/faculty/nim-dvir</a></li><li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/nimdvir/">linkedin.com/in/nimdvir</a></li><li><strong>Additional Resources:</strong> <a href="https://linktr.ee/Nimdvir">linktr.ee/Nimdvir</a></li><li><strong>Office:</strong> BB397</li><li><strong>Office Hours:</strong> Tuesdays &amp; Thursdays, 12:00–1:00 PM</li></ul>
+<h3>2.1 Teaching Assistants</h3>
+<ul><li><strong>Naomi H. Campbell:</strong> <a href="mailto:nhcampbell@albany.edu">nhcampbell@albany.edu</a></li><li><strong>Asfaria Akter:</strong> <a href="mailto:aakter@albany.edu">aakter@albany.edu</a></li></ul>
+<p>For routine lab questions, start with the teaching assistants; they can usually provide the fastest help with instructions, files, submissions, grading questions, and troubleshooting. If they cannot resolve an issue, I will help.</p>
+<hr>
+
+<h2 id="s3">3. Instructor Communication and Student Support</h2>
+<div class="callout info"><p><strong>You are welcome to contact me.</strong> Questions are part of learning, and you should not hesitate to ask for help. The goal of this policy is to make sure you know the fastest and most reliable way to get a response in a large course.</p></div>
+<h3>3.1 Fastest Ways to Get Help</h3>
+<ul>
+<li><strong>Before or after class:</strong> Best for quick course questions and clarification.</li>
+<li><strong>Office hours:</strong> Tuesdays and Thursdays, <strong>12:00–1:00 PM</strong>, in <strong>BB 397</strong> or online using the <a href="https://albany.zoom.us/j/86362434967?pwd=VQGQMbc18tQQ1YjAvOCXGTCeWeYY8S.1">BITM 330 Zoom room</a>. No appointment is required.</li>
+<li><strong>If you cannot attend office hours:</strong> Email me and we will arrange another time when reasonably possible.</li>
+</ul>
+<h3>3.2 Email</h3>
+<p>You may email me about <strong>course content, grading, feedback, accommodations, personal circumstances affecting your work, or any question you are not comfortable raising publicly</strong>.</p>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:ndvir@albany.edu">ndvir@albany.edu</a></li>
+<li><strong>Subject line:</strong> Begin with <code>BITM330</code> and include a short description of the issue.</li>
+<li><strong>Response time:</strong> I will respond within <strong>two business days</strong>, and often sooner. Weekends and University holidays are not business days.</li>
+<li><strong>Urgent or private matters:</strong> Put <code>BITM330 URGENT</code> in the subject line and briefly explain the issue. If the matter is sensitive, you do not need to include private details in the subject line.</li>
+</ul>
+<div class="callout book"><p><strong>General course questions:</strong> If your question could help many students, ask it in class, during office hours, or through any Brightspace discussion/Q&amp;A channel provided for the course. This helps everyone receive the same answer.</p></div>
+<h3>3.3 Lab Questions</h3>
+<p>For routine lab questions, <strong>start with the teaching assistants; they will usually get you the fastest answer</strong> because they work directly with the lab instructions, submissions, and technical issues.</p>
+<ul>
+<li><strong>Naomi H. Campbell:</strong> <a href="mailto:nhcampbell@albany.edu">nhcampbell@albany.edu</a></li>
+<li><strong>Asfaria Akter:</strong> <a href="mailto:aakter@albany.edu">aakter@albany.edu</a></li>
+</ul>
+<p>If a TA cannot resolve the issue, if the question concerns a final grading decision, or if the matter is private, you may contact me directly.</p>
+<h3>3.4 Attendance Questions</h3>
+<p>Use the Brightspace attendance form for routine attendance reporting. For unusual, private, or unresolved attendance concerns, you may email me or discuss the issue during office hours.</p>
+<hr>
+
+<h2 id="s4">4. Course Description</h2>
+<p>This course covers database design and development in depth, including theory, modeling, normalization, management, and administration. Students use relational database tools, such as Microsoft Access, to develop business applications. The specific tools may change over time, but the fundamental content of the course remains the same. Students also learn Structured Query Language (SQL) and use it in their application development.</p>
+<p>The course helps students understand the importance of databases in an organization and apply databases to new business problems. It has a strong hands-on component, with extensive use of computers during class and for homework assignments and projects.</p>
+<hr>
+
+<h2 id="s5">5. Course Learning Objectives</h2>
+<p>Upon successful completion of this course, you should be able to:</p>
+<ol><li><strong>Understand the Role of Databases</strong> — Explain why database management matters in organizational contexts.</li><li><strong>Analyze Database Systems</strong> — Critically evaluate database-driven information systems in business environments.</li><li><strong>Use Professional Tools</strong> — Demonstrate proficiency with Microsoft Access and SQL for database development.</li><li><strong>Build Practical Applications</strong> — Design and implement database solutions tailored to business needs.</li><li><strong>Understand Professional Roles</strong> — Articulate the responsibilities of database designers and administrators in organizational success.</li></ol>
+<hr>
+
+<h2 id="s6">6. Course Materials and Technology</h2>
+<h3>6.1 Required Textbook</h3>
+<ul><li><strong>Dvir, N. (2026).</strong> <em>Using Data to Drive Business Performance: Databases and Management Information Systems</em> (First edition). Dima Publishing.</li><li><strong>ISBN:</strong> 979-8-9955692-0-6</li><li><strong>Platform:</strong> <a href="https://database-textbook.dimapublishing.com/">database-textbook.dimapublishing.com</a></li></ul>
+<p>This is an <strong>integrated digital textbook and courseware platform</strong> written specifically for this course. For <strong>Spring 2027</strong>, the courseware is provided to students at <strong>no charge</strong>. Use your UAlbany email address when registering or signing in.</p>
+<div class="callout book"><p><strong>Why this textbook matters:</strong> Every chapter connects directly to the labs and Let's Build walkthroughs used in class. Readings, guided walkthroughs, and applied labs are organized as one continuous course experience.</p></div>
+<h3>6.2 Software</h3>
+<p><strong>Microsoft Excel and Access 2019 or later</strong></p>
+<ul><li>Available on campus computers or through your UAlbany account.</li><li>Practical exercises require a <strong>Windows computer</strong>. If you do not own one, use university computers with Microsoft Access installed.</li><li>Always back up your work to cloud storage or another reliable location.</li></ul>
+<hr>
+
+<h2 id="s7">7. Grading</h2>
+<h3>7.1 Deliverable Weights</h3>
+<div class="table-responsive"><table><tbody>
+<tr><th>Component</th><th>Weight</th></tr><tr><td>Readiness Assurance Tests (RATs)</td><td>25%</td></tr><tr><td>Applied Labs</td><td>25%</td></tr><tr><td>Midterm Project</td><td>8%</td></tr><tr><td>Midterm Test</td><td>8%</td></tr><tr><td>Final Project</td><td>12%</td></tr><tr><td>Final Test</td><td>12%</td></tr><tr><td>Class Participation</td><td>10%</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td></tr>
+</tbody></table></div>
+<h3>7.2 Participation, Presence, and Engagement</h3>
+<p>Participation is worth <strong>10% of your final grade</strong>. Attendance is important, but participation is broader than simply being present. It includes preparation, engagement with course activities, asking questions, responding to questions, contributing to discussions, and seeking clarification when something is unclear.</p>
+<p><strong>Students may miss up to three class meetings without penalty.</strong> These absences are built into the course attendance policy to accommodate illness, appointments, personal obligations, and other unforeseen circumstances.</p>
+<div class="callout info"><p><strong>Participation is a learning process, not a test of whether you already know the right answer.</strong> You are encouraged to answer questions even when you are unsure. Incorrect or incomplete answers will not reduce your participation grade. They are useful opportunities to identify misunderstandings, clarify concepts, and learn together. Students should be able to contribute without fear of embarrassment or being singled out for making a mistake.</p></div>
+<p>I also recognize that students participate in different ways, particularly in a large course. Meaningful participation may include:</p>
+<ul>
+<li>contributing verbally during class;</li>
+<li>asking or answering questions;</li>
+<li>participating through the Zoom chat during online lectures;</li>
+<li>contributing to in-class activities and discussions;</li>
+<li>asking course-related questions before or after class or during office hours; and</li>
+<li>other forms of active engagement with the course and its learning activities.</li>
+</ul>
+<p>The goal is an environment in which students feel comfortable asking questions, testing ideas, making mistakes, and learning from them. <strong>Questions and respectful disagreement are always welcome.</strong></p>
+<h3>7.3 Applied Lab Grading and Submission Policy</h3>
+<div class="callout mandatory">
+<p><strong>Each lab consists of two required components:</strong></p>
+<ol><li><strong>Lab quiz</strong></li><li><strong>Required file submission</strong></li></ol>
+<p><strong>Both must be submitted.</strong> If either component is missing, the lab is incomplete and receives a grade of <strong>0</strong> for the entire lab.</p>
+<p>If both components are submitted, the lab grade is the average of the two component scores: <strong>50% quiz + 50% file submission</strong>.</p>
+<p><strong>No late lab submissions are allowed.</strong> Verify that you uploaded the correct file and the required file type before the deadline. An incorrect or unreadable file may not be gradable, and the deadline will not be extended to replace it.</p>
+</div>
+<p>For routine lab questions, start with the teaching assistants; they will usually get you the fastest answer. If they cannot resolve the issue, I will help. You may also contact me directly about a final grading decision or a private matter.</p>
+<h3>7.4 Assessment Policies</h3>
+<div class="callout book">
+<p><strong>Standing due dates.</strong> Unless the assignment instructions say otherwise:</p>
+<ul>
+<li><strong>RATs</strong> are due by <strong>11:59 PM the day before the lecture they cover</strong> (for a Tuesday lecture, Monday by 11:59 PM; for a Thursday lecture, Wednesday by 11:59 PM).</li>
+<li><strong>Labs</strong> are due <strong>Mondays by 11:59 PM</strong>. Both components (quiz and file) must be submitted by then.</li>
+</ul>
+<p>Any exception is stated in the assignment instructions and announced on Brightspace. If a due date changes after it is posted, you will receive a written announcement with at least one week's notice.</p>
+</div>
+<div class="callout mandatory"><p><strong>Late work:</strong> Work submitted after the posted deadline is not ordinarily accepted. Exceptions may be made for documented illness, emergencies, approved University absences, or accommodations through DAISS, consistent with University policy.</p><p><strong>Technical issues:</strong> Plan to submit early enough to address routine technical problems. If a significant technical issue prevents submission, contact the appropriate TA or instructor as soon as possible and provide relevant documentation when available.</p><p><strong>The grade shown in Brightspace may not always equal the final course grade</strong> until all calculations are complete.</p><p><strong>Academic integrity:</strong> All work must follow the academic integrity and AI-use policies below.</p></div>
+<p>All submissions must go through Brightspace or another method explicitly specified in the assignment instructions. Email submissions are not accepted.</p>
+<h3 id="s7-due-dates">7.5 Exact Assignment Due Dates</h3>
+<p class="due-date-intro"><strong>All deliverables listed below are due by 11:59 PM (end of day) on the stated date.</strong></p>
+
+<div class="due-date-block">
+<h4>Readiness Assurance Tests (RATs)</h4>
+<div class="table-responsive"><table class="due-table"><tbody>
+<tr><th>Week</th><th>Deliverable</th><th>Due Date</th><th>Due Time</th></tr>
+<tr><td>2</td><td>RAT — Chapter 1</td><td>January 25, 2027</td><td>11:59 PM</td></tr>
+<tr><td>2</td><td>RAT — Chapter 2</td><td>January 27, 2027</td><td>11:59 PM</td></tr>
+<tr><td>3</td><td>RAT — Chapter 3</td><td>February 1, 2027</td><td>11:59 PM</td></tr>
+<tr><td>4</td><td>RAT — Chapter 4</td><td>February 10, 2027</td><td>11:59 PM</td></tr>
+<tr><td>5</td><td>RAT — Chapter 5</td><td>February 17, 2027</td><td>11:59 PM</td></tr>
+<tr><td>6</td><td>RAT — Chapter 6</td><td>February 24, 2027</td><td>11:59 PM</td></tr>
+<tr><td>8</td><td>RAT — Chapter 8</td><td>March 8, 2027</td><td>11:59 PM</td></tr>
+<tr><td>10</td><td>RAT — Chapter 9</td><td>March 22, 2027</td><td>11:59 PM</td></tr>
+<tr><td>11</td><td>RAT — Chapter 10</td><td>March 31, 2027</td><td>11:59 PM</td></tr>
+<tr><td>11</td><td>RAT — Chapter 11</td><td>April 2, 2027</td><td>11:59 PM</td></tr>
+<tr><td>12</td><td>RAT — Chapter 12</td><td>April 7, 2027</td><td>11:59 PM</td></tr>
+<tr class="bonus-row"><td>12</td><td>RAT — Chapter 13 <span class="bonus-badge">Bonus</span></td><td>April 7, 2027</td><td>11:59 PM</td></tr>
+<tr><td>13</td><td>RAT — Chapter 14</td><td>April 14, 2027</td><td>11:59 PM</td></tr>
+<tr class="bonus-row"><td>14</td><td>RAT — Chapter 15 <span class="bonus-badge">Bonus</span></td><td>April 21, 2027</td><td>11:59 PM</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="due-date-block">
+<h4>Applied Labs</h4>
+<div class="table-responsive"><table class="due-table"><tbody>
+<tr><th>Week</th><th>Deliverable</th><th>Due Date</th><th>Due Time</th></tr>
+<tr><td>2</td><td>Lab 01</td><td>January 25, 2027</td><td>11:59 PM</td></tr>
+<tr><td>3</td><td>Lab 02</td><td>February 1, 2027</td><td>11:59 PM</td></tr>
+<tr><td>4</td><td>Lab 03</td><td>February 8, 2027</td><td>11:59 PM</td></tr>
+<tr><td>5</td><td>Lab 04</td><td>February 15, 2027</td><td>11:59 PM</td></tr>
+<tr><td>6</td><td>Lab 05</td><td>February 22, 2027</td><td>11:59 PM</td></tr>
+<tr><td>7</td><td>Lab 06</td><td>March 1, 2027</td><td>11:59 PM</td></tr>
+<tr><td>8</td><td>Lab 07</td><td>March 8, 2027</td><td>11:59 PM</td></tr>
+<tr><td>10</td><td>Lab 08</td><td>March 22, 2027</td><td>11:59 PM</td></tr>
+<tr><td>11</td><td>Lab 09</td><td>March 29, 2027</td><td>11:59 PM</td></tr>
+<tr><td>12</td><td>Lab 11</td><td>April 5, 2027</td><td>11:59 PM</td></tr>
+<tr><td>13</td><td>Lab 12</td><td>April 12, 2027</td><td>11:59 PM</td></tr>
+<tr><td>14</td><td>Lab 14</td><td>April 19, 2027</td><td>11:59 PM</td></tr>
+<tr class="bonus-row"><td>15</td><td>Lab 16 <span class="bonus-badge">Bonus</span></td><td>April 26, 2027</td><td>11:59 PM</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="due-date-block">
+<h4>Major Assessments</h4>
+<div class="table-responsive"><table class="due-table"><tbody>
+<tr><th>Week</th><th>Deliverable</th><th>Due Date</th><th>Due Time</th></tr>
+<tr><td>8</td><td>Midterm Project</td><td>March 8, 2027</td><td>11:59 PM</td></tr>
+<tr><td>8</td><td>Midterm Test</td><td>March 8, 2027</td><td>11:59 PM</td></tr>
+<tr><td>16</td><td>Final Project</td><td>May 3, 2027</td><td>11:59 PM</td></tr>
+<tr><td>16</td><td>Final Test</td><td>May 3, 2027</td><td>11:59 PM</td></tr>
+</tbody></table></div>
+</div>
+<h3>7.6 Grade Scale</h3>
+<div class="table-responsive"><table class="grade-table"><tbody>
+<tr><th>Grade</th><th>Range</th><th>Grade</th><th>Range</th></tr><tr><td class="grade-green">A</td><td class="grade-green">94–100</td><td class="grade-yellow">C</td><td class="grade-yellow">73–75</td></tr><tr><td class="grade-green">A−</td><td class="grade-green">89–93</td><td class="grade-yellow">C−</td><td class="grade-yellow">70–72</td></tr><tr><td class="grade-green">B+</td><td class="grade-green">85–88</td><td class="grade-red">D+</td><td class="grade-red">67–69</td></tr><tr><td class="grade-green">B</td><td class="grade-green">82–84</td><td class="grade-red">D</td><td class="grade-red">63–66</td></tr><tr><td class="grade-yellow">B−</td><td class="grade-yellow">79–81</td><td class="grade-red">D−</td><td class="grade-red">60–62</td></tr><tr><td class="grade-yellow">C+</td><td class="grade-yellow">76–78</td><td class="grade-red">E</td><td class="grade-red">Below 60</td></tr>
+</tbody></table></div>
+<hr>
+
+<h2 id="s8">8. Course Schedule</h2>
+<div class="callout info"><p><strong>Use the Class # column below to document your attendance.</strong> When completing the Brightspace attendance form, report the Class # for that session.</p></div>
+<div class="callout book"><p><strong>Key Spring 2027 dates</strong> (from the <a href="https://www.albany.edu/registrar/academic-calendar#spring-2027">UAlbany academic calendar</a>):</p><ul><li><strong>Wednesday, January 20:</strong> classes begin.</li><li><strong>Wednesday, January 27:</strong> last day to add the course without permission.</li><li><strong>Tuesday, February 2:</strong> last day to drop the course without a W.</li><li><strong>Saturday, March 13 to Friday, March 19:</strong> Spring Break. No classes or labs.</li><li><strong>Tuesday, May 4:</strong> last day of classes and last day to drop with a W.</li><li><strong>Wednesday, May 5:</strong> Reading Day. <strong>May 6 to May 12:</strong> final exam period.</li></ul></div>
+<div class="table-responsive"><table><tbody>
+<tr><th>Class #</th><th>Wk</th><th>Date</th><th>Day</th><th>Topic</th><th>Reading</th><th>Format</th></tr>
+<tr><td>1</td><td>1</td><td>1/21</td><td>Thu</td><td>Course Introduction &amp; Syllabus; Welcome to the Textbook — Data to Decisions</td><td>Syllabus, Ch 1</td><td>In-person</td></tr>
+<tr><td>2</td><td>2</td><td>1/26</td><td>Tue</td><td>Foundations of Information Systems</td><td>Ch 2</td><td>In-person</td></tr>
+<tr><td>3</td><td>2</td><td>1/28</td><td>Thu</td><td>IS vs IT, Strategic Alignment, &amp; Governance</td><td>Ch 2</td><td>In-person</td></tr>
+<tr><td>4</td><td>3</td><td>2/2</td><td>Tue</td><td>Data Fundamentals &amp; Classification</td><td>Ch 3</td><td>In-person</td></tr>
+<tr><td>5</td><td>3</td><td>2/4</td><td>Thu</td><td>Schemas, Metadata, Quality, &amp; Governance</td><td>Ch 3</td><td>Online</td></tr>
+<tr><td>6</td><td>4</td><td>2/9</td><td>Tue</td><td>Introduction to Databases &amp; DBMS</td><td>Ch 4</td><td>In-person</td></tr>
+<tr><td>7</td><td>4</td><td>2/11</td><td>Thu</td><td>Tables, Keys, Constraints, &amp; Access Hands-On</td><td>Ch 4</td><td>Online</td></tr>
+<tr><td>8</td><td>5</td><td>2/16</td><td>Tue</td><td>SQL Foundations — DDL, DML, &amp; CREATE TABLE</td><td>Ch 5</td><td>In-person</td></tr>
+<tr><td>9</td><td>5</td><td>2/18</td><td>Thu</td><td>SELECT, WHERE, JOIN, &amp; Aggregation</td><td>Ch 5</td><td>Online</td></tr>
+<tr><td>10</td><td>6</td><td>2/23</td><td>Tue</td><td>The Relational Model — Entities, Keys, &amp; Rules</td><td>Ch 6</td><td>In-person</td></tr>
+<tr><td>11</td><td>6</td><td>2/25</td><td>Thu</td><td>Relational Integrity &amp; Schema Design</td><td>Ch 6</td><td>Online</td></tr>
+<tr><td>12</td><td>7</td><td>3/2</td><td>Tue</td><td>Midterm Review</td><td>Ch 7</td><td>In-person</td></tr>
+<tr><td>13</td><td>7</td><td>3/4</td><td>Thu</td><td>Office Hours (No Class / Attendance Not Required)</td><td>—</td><td>In-person</td></tr>
+<tr><td>14</td><td>8</td><td>3/9</td><td>Tue</td><td>Midterm Assessment &amp; Begin Normalization</td><td>Ch 8</td><td>In-person</td></tr>
+<tr><td>15</td><td>8</td><td>3/11</td><td>Thu</td><td>Normalization</td><td>Ch 8</td><td>Online</td></tr>
+<tr><td>—</td><td>9</td><td>3/16</td><td>Tue</td><td><strong>Spring Break (No Class)</strong></td><td>—</td><td>—</td></tr>
+<tr><td>—</td><td>9</td><td>3/18</td><td>Thu</td><td><strong>Spring Break (No Class)</strong></td><td>—</td><td>—</td></tr>
+<tr><td>16</td><td>10</td><td>3/23</td><td>Tue</td><td>Database Design &amp; ER Modeling</td><td>Ch 9</td><td>In-person</td></tr>
+<tr><td>17</td><td>10</td><td>3/25</td><td>Thu</td><td>Database Design &amp; ER Modeling (cont'd) — ER Cardinalities &amp; Logical Mapping</td><td>Ch 9</td><td>Online</td></tr>
+<tr><td>18</td><td>11</td><td>3/30</td><td>Tue</td><td>Advanced SQL — Subqueries, CTEs, &amp; Analytics</td><td>Ch 10</td><td>Online</td></tr>
+<tr><td>19</td><td>11</td><td>4/1</td><td>Thu</td><td>Database Administration &amp; Security</td><td>Ch 11</td><td>In-person</td></tr>
+<tr><td>20</td><td>12</td><td>4/6</td><td>Tue</td><td>Business Intelligence &amp; Reporting</td><td>Ch 12</td><td>In-person</td></tr>
+<tr><td>21</td><td>12</td><td>4/8</td><td>Thu</td><td>Advanced Database Techniques</td><td>Ch 13</td><td>Online</td></tr>
+<tr><td>22</td><td>13</td><td>4/13</td><td>Tue</td><td>Power BI, Access, &amp; Business Reporting</td><td>Ch 14</td><td>Online</td></tr>
+<tr><td>23</td><td>13</td><td>4/15</td><td>Thu</td><td>Analytics and AI</td><td>Ch 15</td><td>In-person</td></tr>
+<tr><td>24</td><td>14</td><td>4/20</td><td>Tue</td><td>Final Review</td><td>Ch 16</td><td>In-person</td></tr>
+<tr><td>25</td><td>14</td><td>4/22</td><td>Thu</td><td>Final Project Work Session</td><td>—</td><td>In-person</td></tr>
+<tr><td>26</td><td>15</td><td>4/27</td><td>Tue</td><td>Final Review &amp; Course Wrap-Up</td><td>Ch 16–17</td><td>In-person</td></tr>
+<tr><td>27</td><td>15</td><td>4/29</td><td>Thu</td><td>Final Project Work Session</td><td>—</td><td>In-person</td></tr>
+<tr><td>28</td><td>16</td><td>5/4</td><td>Tue</td><td>Office Hours (No Class / Attendance Not Required)</td><td>—</td><td>In-person</td></tr>
+</tbody></table></div>
+<hr>
+
+<h2 id="s9">9. University Standards and Policies</h2>
+<h3>9.1 Attendance</h3>
+<div class="callout mandatory"><p><strong>Regular attendance and participation are mandatory.</strong></p></div>
+<p>If you must miss class, use the Brightspace attendance tools and report the <strong>Class #</strong> from the schedule above. For valid absences such as illness, family emergency, or religious observance, complete the attendance form in Brightspace.</p>
+<h3>9.2 Academic Integrity</h3>
+<p>Academic integrity is a fundamental expectation. All submitted work must be your own. Collaborative learning is encouraged for discussion and understanding, but sharing answers or copying work on graded components is prohibited.</p>
+<p><strong>Violations include:</strong></p>
+<ul><li>Communicating with others during quizzes or exams</li><li>Copying another student's work or letting others copy yours</li><li>Submitting content from online sources as your own</li><li>Using unauthorized assistance on any graded component</li><li>Using AI in a way that this syllabus or the assignment instructions prohibit</li></ul>
+<p>I report every confirmed academic integrity violation to the University and give you a copy of the report.</p>
+<div class="callout mandatory" id="grade-deductions"><p><strong>I have the right to deduct as many points as needed from your final course grade, up to a final grade of zero, for academic dishonesty.</strong> This applies to any academic integrity violation, including unauthorized use of AI, copying, sharing answers, and the other violations listed above.</p></div>
+<p id="repeat-violations"><strong>After a warning in BITM 330, a further violation results in a failing grade for the course.</strong> If I have already warned you individually about unauthorized AI use or another form of academic dishonesty in this course, and you then commit another academic integrity violation, I will report the new violation and assign you a failing grade for BITM 330. This applies even if the two violations are different. You may challenge the finding or the penalty through the University's grievance process. See <a href="https://www.albany.edu/dean-students/community-standards/standards-academic-integrity">UAlbany's Standards of Academic Integrity</a>.</p>
+
+<h3 id="s9-ai">9.3 Use of Artificial Intelligence in This Course</h3>
+<p>Artificial intelligence (AI) is rapidly transforming how organizations analyze information, solve problems, and communicate. As future business professionals, you should understand AI's capabilities and limitations and learn to use it effectively and ethically. Because AI serves different purposes across business disciplines and learning objectives, expectations for AI use vary by course. The policy below is designed to support the specific learning objectives of BITM 330.</p>
+<div class="callout warn"><p><strong>BITM 330 uses a LIMITED AI policy.</strong> AI use is permitted only when it supports learning and does not replace the work you are being assessed on. If an assignment, quiz, lab, project, or exam gives more specific instructions, those instructions take precedence.</p></div>
+<h4>9.3.1 Allowed AI Use</h4>
+<ul>
+<li>Explaining course concepts in another way or generating practice questions for studying.</li>
+<li>Brainstorming ideas, examples, or approaches before you begin your own work.</li>
+<li>Debugging or explaining errors in SQL, formulas, or code <strong>when the assessment instructions permit outside assistance</strong>.</li>
+<li>Receiving feedback on clarity, organization, or grammar for work that you created.</li>
+<li>Using AI in an assignment that explicitly asks you to use, evaluate, or compare AI tools.</li>
+</ul>
+<h4>9.3.2 Prohibited AI Use</h4>
+<ul>
+<li>Using AI on quizzes, RATs, tests, or exams unless the assessment explicitly states that AI is allowed.</li>
+<li>Submitting AI-generated answers, SQL, database designs, explanations, reports, or project content as your own work when the task is intended to assess your individual skill.</li>
+<li>Using AI to complete a lab or graded task when the instructions prohibit outside assistance.</li>
+<li>Using AI to fabricate citations, sources, data, screenshots, results, or work that you did not actually perform.</li>
+<li>Using AI in a way that prevents you from explaining, reproducing, or defending the work you submit.</li>
+</ul>
+<h4>9.3.3 Disclosure and Attribution</h4>
+<p>Whenever AI use is permitted and materially contributes to submitted work, include a short <strong>AI Use Note</strong> stating:</p>
+<ol>
+<li>the tool used;</li>
+<li>what you used it for; and</li>
+<li>what you changed, checked, or verified yourself.</li>
+</ol>
+<p>Example: <em>"AI Use Note: I used ChatGPT to help identify an error in my JOIN condition. I rewrote and tested the final SQL myself and verified the output against the database."</em></p>
+<p>You remain fully responsible for the accuracy, originality, citations, and quality of everything you submit. Unacknowledged or prohibited AI use may constitute academic misconduct. The <a href="#repeat-violations">consequence for a further violation after a warning</a> applies to violations of this AI policy.</p>
+<h4>9.3.4 AI in Labs, Projects, SQL, and Coding Work</h4>
+<p>For labs and projects, the assignment instructions will identify whether AI is <strong>allowed, limited, or prohibited</strong>. When AI is allowed for SQL or coding support, you must still be able to explain the logic of the solution, reproduce the essential steps, and verify that the result works with the assigned data.</p>
+<h4>9.3.5 Instructor Use of AI</h4>
+<p>I may use AI tools to support teaching activities such as developing examples, practice materials, draft explanations, accessibility improvements, or preliminary feedback. I remain responsible for the accuracy and appropriateness of course materials and will review AI-assisted content before it is used with students.</p>
+<h4>9.3.6 AI-Assisted Grading and Feedback</h4>
+<p>AI or automated tools may be used to assist with preliminary checking, pattern identification, or drafting feedback on some assignments. <strong>AI will not make the final grading decision.</strong> Rubrics and grading criteria will be provided in advance when applicable. <strong>All AI-assisted grading and feedback will be reviewed by me before grades are finalized.</strong> Students may request clarification or faculty review of grading decisions.</p>
+
+<h3>9.4 University Policies</h3>
+<ul><li><a href="https://www.albany.edu/undergraduateeducation/academic_integrity.php">Statement on Academic Integrity</a></li><li><a href="https://www.albany.edu/undergraduate-bulletin/complaints-grievances.php">Department Grievance Policy</a></li><li><a href="https://www.albany.edu/hr/assets/Campus_Violence_Prevention.pdf">Campus Violence Prevention</a></li><li><a href="https://www.albany.edu/disability/">Accommodating Disabilities</a></li><li><a href="https://www.albany.edu/title-IX/laws-policies-procedures">Sexual Misconduct and Title IX Policies</a></li></ul>
+<h3>9.5 Netiquette</h3>
+<p>Observe courteous and professional communication in all online interactions. No personal attacks, obscene language, harassment, or intolerant expression are permitted.</p>
+<h3>9.6 Inclusive Excellence</h3>
+<p>The University at Albany is committed to a diverse, inclusive, and equitable learning environment. Learn more at the <a href="https://www.albany.edu/inclusive-excellence">Office of Inclusive Excellence</a>.</p>
+<h3>9.7 Basic Needs</h3>
+<ul><li><strong>Supplemental Support:</strong> <a href="https://www.albany.edu/dean-students/supplemental-support-services">albany.edu/dean-students/supplemental-support-services</a></li><li><strong>Dean of Students:</strong> <a href="https://www.albany.edu/dean-students">albany.edu/dean-students</a></li></ul>
+<h3>9.8 Disability Accommodations (DAISS)</h3>
+<p>If you have a documented disability and need accommodations, register with Disability Access and Inclusion Student Services.</p>
+<ul><li><strong>Email:</strong> daiss@albany.edu</li><li><strong>Phone:</strong> 518-442-5501</li><li><strong>Website:</strong> <a href="https://www.albany.edu/dean-students/disability">albany.edu/dean-students/disability</a></li></ul>
+<hr>
+
+<h2 id="s10">10. Undergraduate Certificate in Business Analytics</h2>
+<p>This course is part of the required sequence for the <strong>Undergraduate Certificate in Business Analytics</strong>. Students must earn a <strong>B or better</strong> to qualify. Contact <strong>businessanalytics@albany.edu</strong> for details.</p>
+<hr>
+
+<h2 id="s11">11. Career Services</h2>
+<p>The <strong>John S. Levato Career Services</strong> office offers professional development resources:</p>
+<ol><li><a href="https://www.vmock.com/albanybusiness">VMock Resume Critique</a></li><li><a href="https://albany.biginterview.com/">Big Interview Practice</a></li><li><a href="https://access.vault.com/">Vault Career Intelligence</a></li></ol>
+<ul><li><strong>Director Deirdre Sweeney:</strong> dsweeney@albany.edu</li><li><strong>Career Services:</strong> <a href="https://www.albany.edu/business/people-network/career-resources">albany.edu/business/people-network/career-resources</a></li></ul>
+<hr>
+
+<h2 id="s12">12. Important Note</h2>
+<p>This syllabus is subject to change. Updates will be announced via Brightspace or in class. Check regularly to stay informed.</p>
+<footer><p><strong>Prepared by:</strong> Dr. Nim Dvir<br>Massry School of Business<br>University at Albany, State University of New York</p></footer>
+
+<script>
+(() => {
+  const nav = document.querySelector('.syllabus-nav');
+  const menu = nav.querySelector('details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const measure = () => document.documentElement.style.setProperty('--syllabus-nav-height', `${nav.getBoundingClientRect().height}px`);
+  const syncMenu = () => { menu.open = !mobile.matches; measure(); };
+  syncMenu();
+  mobile.addEventListener('change', syncMenu);
+  menu.addEventListener('toggle', measure);
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) { menu.open = false; measure(); }
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(nav);
+  window.addEventListener('load', measure);
+})();
+</script>
+</body>
+</html>
