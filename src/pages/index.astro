@@ -89,7 +89,10 @@ const doors = [
           <span class="ico"><Icon name="screen" size={26} /></span>
           <h3>Interactive textbooks</h3>
           <p>Reading, practice and feedback in one place. Run the code, check your understanding, and see the idea work.</p>
-          <a class="text-link" href={site.readerUrl} target="_blank" rel="noopener">Try the reader</a>
+          <div class="textbook-links">
+            <a class="text-link" href={site.readerUrl} target="_blank" rel="noopener">Try the reader</a>
+            <a class="text-link" href="/using-data-prospectus/">View the book prospectus</a>
+          </div>
         </article>
         <article class="card reveal" style="--d:.16s">
           <span class="ico"><Icon name="graduation" size={26} /></span>
@@ -251,6 +254,12 @@ const doors = [
   }
   .make p {
     color: var(--ink-soft);
+  }
+  .textbook-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
   }
 
   /* ---------- doors ---------- */
