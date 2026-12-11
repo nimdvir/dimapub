@@ -16,9 +16,8 @@ export const site = {
   },
 };
 
-export const nav = [
-  { label: 'Books', href: '/books/' },
-  { label: 'JeffreyDB', href: '/jeffreydb/' },
+export const nav: { label: string; href: string; match?: string[] }[] = [
+  { label: 'Products', href: '/products/', match: ['/products/', '/books/', '/courseware/', '/jeffreydb/'] },
   { label: 'Learn', href: '/learn/' },
   { label: 'Resources', href: '/resources/' },
   { label: 'About', href: '/about/' },
@@ -63,4 +62,34 @@ export const jeffreydb = {
     { file: 'relationships.png', title: 'Connect your data', description: 'Explore how related tables fit together in a database.' },
     { file: 'query-designer.png', title: 'Build queries visually', description: 'Select fields and criteria, and examine the generated SQL.' },
   ],
+};
+
+// Jeffrey the chameleon animations (animated SVGs on Cloudinary, with still PNG frames for reduced motion).
+const anim = (id: string) => ({
+  src: `${COVER2}/${id}.svg`,
+  still: (width: number) => `${COVER2}/c_scale,w_${width}/f_auto/q_auto/${id}.png`,
+});
+export const jeffreyArt = {
+  reading: {
+    ...anim('v1797027492/database-book-v2/General/jeffrey-reading-loader-v2_hhcsj9'),
+    width: 480,
+    height: 524,
+    alt: 'Jeffrey the chameleon reading the 2nd Edition textbook and turning pages with his tongue',
+  },
+  loading: {
+    ...anim('v1797032453/database-book-v2/General/jeffrey-loading-bar-loader_of14zv'),
+    width: 480,
+    height: 470,
+    alt: 'Jeffrey the chameleon pulling a progress bar to 100 percent',
+  },
+};
+
+// The interactive reader as a product: a courseware platform other courses can adopt.
+export const courseware = {
+  name: 'Interactive Courseware Platform',
+  short: 'Courseware platform',
+  tagline: 'The reader behind our textbook, ready for your course.',
+  summary:
+    'The platform that runs our interactive textbook: readings, live SQL, labs, reading checks and auto-gradable assessments in one place. Instructors can have these elements adapted to other subjects and courses.',
+  demoUrl: edition2.readerUrl,
 };

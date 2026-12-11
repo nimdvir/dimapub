@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Edition2Cover from '../components/Edition2Cover.astro';
+import JeffreyArt from '../components/JeffreyArt.astro';
+import { book, edition2, jeffreydb, courseware } from '../data/site';
+---
+
+<Base
+  title="Products"
+  breadcrumbs={[{ name: 'Products', path: '/products/' }]}
+  description="Dima Publishing products: the interactive textbook Using Data to Drive Business Performance, the interactive courseware platform behind it, and JeffreyDB, the virtual database."
+>
+  <PageHero
+    eyebrow="Our products"
+    title="A textbook, a platform, and a <em class='gold'>database</em>."
+    lede="Everything we make works together: a classroom-tested textbook, the interactive platform it runs on, and a companion database that shows students the SQL behind their work."
+  />
+
+  <section class="section">
+    <div class="container products">
+      <!-- ============ TEXTBOOK ============ -->
+      <article class="product textbook reveal">
+        <div class="art pair">
+          <a href={edition2.readerUrl} target="_blank" rel="noopener" aria-label={`Read the ${edition2.label} (opens in a new tab)`}>
+            <Edition2Cover width={230} />
+          </a>
+          <JeffreyArt name="reading" width={230} />
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Textbook · New {edition2.label}</p>
+          <h2><a href={`/books/${book.slug}/`}>{book.title}</a></h2>
+          <p class="sub">{book.subtitle}</p>
+          <p>
+            A business-first database course: real SQL from the first weeks, two complete systems that grow across the
+            semester, and a final stretch on BI, strategy and AI-ready data.
+          </p>
+          <div class="cta">
+            <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Read the {edition2.label} <Icon name="external" size={16} /></a>
+            <a class="btn ghost" href={`/books/${book.slug}/`}>About the book</a>
+          </div>
+          <a class="text-link more" href="/books/">All books</a>
+        </div>
+      </article>
+
+      <!-- ============ COURSEWARE ============ -->
+      <article class="product flip reveal">
+        <div class="art">
+          <JeffreyArt name="loading" width={300} />
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Platform · For instructors and programs</p>
+          <h2><a href="/courseware/">{courseware.name}</a></h2>
+          <p class="sub">{courseware.tagline}</p>
+          <p>{courseware.summary}</p>
+          <div class="cta">
+            <a class="btn" href="/courseware/">About the platform <Icon name="arrow" size={18} /></a>
+            <a class="btn ghost" href={courseware.demoUrl} target="_blank" rel="noopener">See it live <Icon name="external" size={16} /></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ JEFFREYDB ============ -->
+      <article class="product jdb reveal">
+        <div class="art">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/jeffreydb/loading-still.webp" />
+            <source type="image/avif" srcset="/jeffreydb/loading.avif" />
+            <img src="/jeffreydb/loading.webp" width="880" height="304" alt="Animated JeffreyDB logo" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Software · Companion database · {jeffreydb.short}</p>
+          <h2><a href="/jeffreydb/">{jeffreydb.name}</a></h2>
+          <p class="sub">{jeffreydb.tagline}</p>
+          <p>{jeffreydb.summary}</p>
+          <div class="cta">
+            <a class="btn" href="/jeffreydb/">About JeffreyDB <Icon name="arrow" size={18} /></a>
+            <a class="btn ghost" href={jeffreydb.url} target="_blank" rel="noopener">Open JeffreyDB <Icon name="external" size={16} /></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card pitch reveal">
+        <span class="ico"><Icon name="pen" size={24} /></span>
+        <div>
+          <h3>Teach something that deserves better materials?</h3>
+          <p>
+            We work with instructors who want to write the book or build the courseware their students actually need,
+            and we bring the editing, design and interactive platform.
+          </p>
+          <a class="text-link" href="/contact/?topic=authors">Pitch us your idea →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .products {
+    display: grid;
+    gap: 28px;
+  }
+  .product {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(28px, 5vw, 60px);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(600px 400px at 0% 50%, rgba(220, 182, 94, 0.16), transparent 70%),
+      var(--card);
+    box-shadow: var(--shadow);
+  }
+  .product.flip {
+    background:
+      radial-gradient(600px 400px at 0% 50%, rgba(22, 94, 110, 0.1), transparent 70%),
+      var(--card);
+  }
+  .product.jdb {
+    background:
+      radial-gradient(600px 400px at 0% 50%, rgba(47, 122, 51, 0.12), transparent 70%),
+      var(--card);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+  }
+  .pair a {
+    display: block;
+    transition: transform 0.5s var(--ease);
+  }
+  .pair a:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  .art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .copy h2 a {
+    text-decoration: none;
+  }
+  .copy h2 a:hover {
+    color: var(--gold-deep);
+  }
+  .sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+  }
+  .copy p:not(.eyebrow):not(.sub) {
+    color: var(--ink-soft);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 18px;
+  }
+  .pitch {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+  }
+  .pitch p {
+    color: var(--ink-soft);
+  }
+  .ico {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--gold-wash);
+    color: var(--gold-deep);
+  }
+  @media (max-width: 860px) {
+    .product {
+      grid-template-columns: 1fr;
+    }
+    .art {
+      max-width: 460px;
+      width: 100%;
+      margin-inline: auto;
+    }
+  }
+</style>

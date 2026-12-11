@@ -1,0 +1,39 @@
+---
+// One of Jeffrey's animated SVGs, with a still frame for visitors who prefer reduced motion.
+import { jeffreyArt } from '../data/site';
+
+interface Props {
+  name: keyof typeof jeffreyArt;
+  width?: number;
+  eager?: boolean;
+  decorative?: boolean;
+  class?: string;
+}
+const { name, width = 320, eager = false, decorative = false, class: className = '' } = Astro.props;
+const art = jeffreyArt[name];
+---
+
+<picture class:list={['jeffrey-art', className]} style={`--w:${width}px`}>
+  <source media="(prefers-reduced-motion: reduce)" srcset={art.still(width * 2)} />
+  <img
+    src={art.src}
+    width={art.width}
+    height={art.height}
+    alt={decorative ? '' : art.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .jeffrey-art {
+    display: block;
+    width: min(var(--w), 100%);
+    margin-inline: auto;
+  }
+  .jeffrey-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

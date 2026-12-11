@@ -52,7 +52,10 @@ const appLd = {
   description={description}
   image={ogImage('database-book-v2/General/animations/jeffreydb-logo-still')}
   imageAlt={`${jeffreydb.name} logo: Jeffrey the green chameleon on the letters DB`}
-  breadcrumbs={[{ name: jeffreydb.name, path: '/jeffreydb/' }]}
+  breadcrumbs={[
+    { name: 'Products', path: '/products/' },
+    { name: jeffreydb.name, path: '/jeffreydb/' },
+  ]}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />
 

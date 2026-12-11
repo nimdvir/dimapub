@@ -1,6 +1,6 @@
 // Builds /llms.txt and /llms-full.txt: plain-text guides that help AI assistants and agents
 // understand the site (format: https://llmstxt.org). Content comes from the same data files as the pages.
-import { site, book, edition2, jeffreydb } from '../data/site';
+import { site, book, edition2, jeffreydb, courseware } from '../data/site';
 import { differences, rhythm, read, parts, appendices, faqs } from '../data/book';
 
 const u = (path: string) => new URL(path, site.url).href;
@@ -8,7 +8,9 @@ const bookUrl = u(`/books/${book.slug}/`);
 
 const pages = [
   { title: 'Home', path: '/', note: 'Who Dima Publishing is and what it publishes.' },
+  { title: 'Products', path: '/products/', note: 'The textbook, the interactive courseware platform and JeffreyDB.' },
   { title: 'Books', path: '/books/', note: 'The catalog of Dima Publishing titles.' },
+  { title: courseware.name, path: '/courseware/', note: 'The interactive platform behind the textbook, adaptable to other courses.' },
   { title: book.title, path: `/books/${book.slug}/`, note: `${book.subtitle}: features, table of contents, FAQ.` },
   { title: jeffreydb.name, path: '/jeffreydb/', note: `${jeffreydb.name} (${jeffreydb.short}), the virtual database that runs PostgreSQL in the browser.` },
   { title: 'Learn', path: '/learn/', note: 'How the books teach and how the interactive reader works.' },
@@ -48,6 +50,7 @@ ${pages.map((p) => `- [${p.title}](${u(p.path)}): ${p.note}`).join('\n')}
 
 ## Products
 
+- [${courseware.name}](${u('/courseware/')}): ${courseware.summary} Live example: ${courseware.demoUrl}.
 - [${jeffreydb.name}](${u('/jeffreydb/')}): ${jeffreydb.summary} Open it at ${jeffreydb.url}.
 
 ## Optional
@@ -119,6 +122,10 @@ ${faqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n')}
 ## ${jeffreydb.name} (${jeffreydb.short})
 
 ${jeffreydb.tagline} ${jeffreydb.summary} It is the companion tool of ${book.title}, ${edition2.label}, and is optional. Open it at ${jeffreydb.url}; product page ${u('/jeffreydb/')}.
+
+## ${courseware.name}
+
+${courseware.tagline} ${courseware.summary} Instructors and programs can ask about adapting it at ${u('/contact/?topic=partnerships')}; product page ${u('/courseware/')}.
 
 ## Resources
 
