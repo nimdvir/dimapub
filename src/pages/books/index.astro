@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import BookCover from '../../components/BookCover.astro';
+import Edition2Cover from '../../components/Edition2Cover.astro';
 import Icon from '../../components/Icon.astro';
-import { book } from '../../data/site';
+import { book, edition2, jeffreydb } from '../../data/site';
 ---
 
 <Base title="Books" breadcrumbs={[{ name: 'Books', path: '/books/' }]} description="The Dima Publishing catalog: interactive, classroom-tested books that connect learning to doing.">
@@ -16,11 +16,15 @@ import { book } from '../../data/site';
   <section class="section">
     <div class="container">
       <article class="feature reveal">
-        <div class="cover"><BookCover width={300} eager /></div>
+        <div class="cover">
+          <a href={edition2.readerUrl} target="_blank" rel="noopener" aria-label={`Read the ${edition2.label} (opens in a new tab)`}>
+            <Edition2Cover width={300} eager />
+          </a>
+        </div>
         <div class="info">
-          <p class="eyebrow">Available now · Interactive textbook</p>
+          <p class="eyebrow">New · {edition2.label} · Interactive textbook</p>
           <h2><a href={`/books/${book.slug}/`}>{book.title}</a></h2>
-          <p class="sub">{book.subtitle}</p>
+          <p class="sub">{book.subtitle}, {edition2.label}</p>
           <p class="by">by {book.author}</p>
           <p>
             A business-first database course: real SQL from the first weeks, two complete systems that grow across the
@@ -35,9 +39,32 @@ import { book } from '../../data/site';
           </ul>
           <div class="cta">
             <a class="btn" href={`/books/${book.slug}/`}>About the book <Icon name="arrow" size={18} /></a>
-            <a class="btn ghost" href={book.readerUrl} target="_blank" rel="noopener">Open the reader <Icon name="external" size={16} /></a>
+            <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Read the {edition2.label} <Icon name="external" size={16} /></a>
+          </div>
+          <p class="prev">Using the first edition? <a href={book.readerUrl} target="_blank" rel="noopener">Open the 1st Edition reader</a>.</p>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-copy">
+          <p class="eyebrow">New product · Companion database</p>
+          <h2 class="product-title">
+            <img src={jeffreydb.logo} width="48" height="48" alt="" />
+            <a href="/jeffreydb/">{jeffreydb.name}</a> <span>({jeffreydb.short})</span>
+          </h2>
+          <p>{jeffreydb.summary}</p>
+          <div class="cta">
+            <a class="btn" href="/jeffreydb/">About JeffreyDB <Icon name="arrow" size={18} /></a>
+            <a class="btn ghost" href={jeffreydb.url} target="_blank" rel="noopener">Open JeffreyDB <Icon name="external" size={16} /></a>
           </div>
         </div>
+        <a class="product-art" href="/jeffreydb/" aria-label="About JeffreyDB">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/jeffreydb/loading-still.webp" />
+            <source type="image/avif" srcset="/jeffreydb/loading.avif" />
+            <img src="/jeffreydb/loading.webp" width="880" height="304" alt="Animated JeffreyDB logo" loading="lazy" decoding="async" />
+          </picture>
+        </a>
       </article>
 
       <div class="grid cols-2 next">
@@ -117,6 +144,48 @@ import { book } from '../../data/site';
     flex-wrap: wrap;
     gap: 12px;
   }
+  .prev {
+    margin: 18px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .product {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+    margin-top: 28px;
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(520px 360px at 100% 50%, rgba(47, 122, 51, 0.12), transparent 70%),
+      var(--card);
+  }
+  .product-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+  }
+  .product-title a {
+    text-decoration: none;
+  }
+  .product-title a:hover {
+    color: #2f7a33;
+  }
+  .product-title span {
+    font-size: 0.6em;
+    color: var(--muted);
+  }
+  .product-copy p:not(.eyebrow) {
+    color: var(--ink-soft);
+  }
+  .product-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .next {
     margin-top: 28px;
   }
@@ -134,7 +203,8 @@ import { book } from '../../data/site';
     margin-bottom: 18px;
   }
   @media (max-width: 820px) {
-    .feature {
+    .feature,
+    .product {
       grid-template-columns: 1fr;
     }
     .cover {

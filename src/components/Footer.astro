@@ -2,7 +2,7 @@
 import Galaxy from './Galaxy.astro';
 import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
-import { site, book } from '../data/site';
+import { site, book, edition2, jeffreydb } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -31,7 +31,9 @@ const year = new Date().getFullYear();
           <h4>Read</h4>
           <ul>
             <li><a href={`/books/${book.slug}/`}>Using Data to Drive Business Performance</a></li>
-            <li><a href={site.readerUrl} target="_blank" rel="noopener">Interactive reader <Icon name="external" size={13} /></a></li>
+            <li><a href={edition2.readerUrl} target="_blank" rel="noopener">Read the {edition2.label} <Icon name="external" size={13} /></a></li>
+            <li><a href="/jeffreydb/">{jeffreydb.name}</a></li>
+            <li><a href={site.readerUrl} target="_blank" rel="noopener">1st Edition reader <Icon name="external" size={13} /></a></li>
             <li><a href="/books/">All books</a></li>
           </ul>
         </div>

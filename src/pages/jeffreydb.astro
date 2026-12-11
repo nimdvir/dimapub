@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import JeffreyDBGallery from '../components/JeffreyDBGallery.astro';
+import Edition2Cover from '../components/Edition2Cover.astro';
+import { site, book, edition2, jeffreydb } from '../data/site';
+import { ogImage } from '../lib/media';
+
+const pageUrl = `${site.url}/jeffreydb/`;
+const description = `${jeffreydb.name} (${jeffreydb.short}) is a virtual database that runs PostgreSQL in the browser. Design tables, connect relationships and build queries visually, and see the SQL behind every step.`;
+
+const features = [
+  {
+    icon: 'layers',
+    title: 'Design tables',
+    body: 'Define fields, data types and keys in a visual designer, then read the CREATE TABLE statement it writes for you.',
+  },
+  {
+    icon: 'query',
+    title: 'Connect your data',
+    body: 'Draw relationships between tables and see how primary and foreign keys hold a database together.',
+  },
+  {
+    icon: 'chart',
+    title: 'Build queries visually',
+    body: 'Pick fields and criteria the way you would in a desktop database, and examine the SQL behind the result.',
+  },
+  {
+    icon: 'screen',
+    title: 'Runs in your browser',
+    body: 'Real PostgreSQL, nothing to install. Start from sample data or bring your own files.',
+  },
+];
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${pageUrl}#app`,
+  name: jeffreydb.name,
+  alternateName: jeffreydb.short,
+  url: jeffreydb.url,
+  description,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web browser',
+  publisher: { '@id': `${site.url}/#organization`, '@type': 'Organization', name: site.name, url: `${site.url}/` },
+  screenshot: jeffreydb.screens.map((s) => `${site.url}/jeffreydb/${s.file}`),
+};
+---
+
+<Base
+  title={`${jeffreydb.name}: the virtual database`}
+  description={description}
+  image={ogImage('database-book-v2/General/animations/jeffreydb-logo-still')}
+  imageAlt={`${jeffreydb.name} logo: Jeffrey the green chameleon on the letters DB`}
+  breadcrumbs={[{ name: jeffreydb.name, path: '/jeffreydb/' }]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />
+
+  <!-- ============ HERO ============ -->
+  <section class="jdb-hero grain">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow reveal">New product · Companion database · {jeffreydb.short}</p>
+        <h1 class="reveal" style="--d:.06s">
+          <img src={jeffreydb.logo} width="64" height="64" alt="" class="logo" />
+          {jeffreydb.name}
+        </h1>
+        <p class="tagline reveal" style="--d:.1s">{jeffreydb.tagline}</p>
+        <p class="lede reveal" style="--d:.14s">{jeffreydb.summary}</p>
+        <div class="cta-row reveal" style="--d:.2s">
+          <a class="btn" href={jeffreydb.url} target="_blank" rel="noopener">Open JeffreyDB <Icon name="external" size={16} /></a>
+          <a class="btn ghost" href="#screens">See it in action</a>
+        </div>
+      </div>
+      <div class="animation reveal" style="--d:.1s">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/jeffreydb/loading-still.webp" />
+          <source type="image/avif" srcset="/jeffreydb/loading.avif" />
+          <img src="/jeffreydb/loading.webp" width="880" height="304" alt="Animated JeffreyDB logo: Jeffrey the chameleon climbs onto the letters DB" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What it does</p>
+        <h2>Learn databases by <em class="gold">building</em> them.</h2>
+      </div>
+      <div class="grid cols-4">
+        {
+          features.map((f, i) => (
+            <article class="card reveal" style={`--d:${i * 0.06}s`}>
+              <span class="ico"><Icon name={f.icon} size={24} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENS ============ -->
+  <section class="section tight on-paper-2" id="screens">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Screens</p>
+        <h2>See the SQL behind every click.</h2>
+      </div>
+      <JeffreyDBGallery />
+    </div>
+  </section>
+
+  <!-- ============ WITH THE BOOK ============ -->
+  <section class="section">
+    <div class="container split with-book">
+      <div class="reveal">
+        <Edition2Cover width={260} />
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <p class="eyebrow">Made for the textbook</p>
+        <h2>Named for a chameleon, built for <em class="gold">{book.title}</em>.</h2>
+        <p class="lede">
+          JeffreyDB is the companion tool of the {edition2.label}. Chapters point to it when you want to see a design
+          take shape, and it stays optional: everything the book asks of you also runs in the reader.
+        </p>
+        <div class="cta-row">
+          <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Read the {edition2.label} <Icon name="external" size={16} /></a>
+          <a class="btn ghost" href={jeffreydb.url} target="_blank" rel="noopener">Open JeffreyDB <Icon name="external" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jdb-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 8vw, 110px) 0 clamp(48px, 7vw, 96px);
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(800px 480px at 85% 30%, rgba(47, 122, 51, 0.14), transparent 70%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+    margin-bottom: 0.2em;
+  }
+  .logo {
+    width: 0.95em;
+    height: 0.95em;
+    flex: none;
+  }
+  .tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: #2f7a33;
+    margin-bottom: 0.6em;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .animation img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ico {
+    display: inline-grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: rgba(47, 122, 51, 0.12);
+    color: #2f7a33;
+    margin-bottom: 18px;
+  }
+  .card p {
+    color: var(--ink-soft);
+  }
+  .with-book {
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .animation {
+      max-width: 540px;
+    }
+  }
+</style>

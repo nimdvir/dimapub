@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="dbivo"><title>dbivo</title><rect width="64" height="64" rx="15" fill="#2f7a33"/><g class="cm" data-pose="idle" transform="translate(2.5 .5) scale(.27)"><style>.cm .alt{display:none}.cm[data-pose=wave] .arm-rest,.cm[data-pose=cheer] .arm-rest,.cm[data-pose=cheer] .eye-open,.cm[data-pose=cheer] .mouth-smile,.cm[data-pose=puzzled] .mouth-smile{display:none}.cm[data-pose=wave] .arm-wave,.cm[data-pose=cheer] .arm-wave,.cm[data-pose=cheer] .arm-cheer,.cm[data-pose=cheer] .eye-happy,.cm[data-pose=cheer] .mouth-open,.cm[data-pose=puzzled] .mouth-puzzled,.cm[data-pose=puzzled] .brow{display:inline}</style>
+<g stroke="#2b1d0e" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="118" cy="226" rx="74" ry="7" fill="#2b1d0e" opacity=".12" stroke="none"/>
+<g class="tail">
+<path d="M98 204C70 220 26 214 18 184" fill="none" stroke-width="22"/><path d="M18 184C10 156 32 132 58 136C82 140 86 164 74 176" fill="none" stroke-width="19.5"/><path d="M74 176C64 186 50 180 51 169C52 162 58 160 62 164" fill="none" stroke-width="15.5"/><path d="M98 204C70 220 26 214 18 184" fill="none" stroke="#8fbd56" stroke-width="15"/><path d="M18 184C10 156 32 132 58 136C82 140 86 164 74 176" fill="none" stroke="#8fbd56" stroke-width="12.5"/><path d="M74 176C64 186 50 180 51 169C52 162 58 160 62 164" fill="none" stroke="#8fbd56" stroke-width="8.5"/>
+<path d="M40 210l3-6M18 176l7 1M30 148l5 4M62 137l-1 6M80 160l-6 0" fill="none" stroke="#e6b840" stroke-width="3"/>
+</g>
+<path class="leg-far" d="M150 196c6 8 8 16 4 22l10 1c3-1 3-4 0-5l-6-1" fill="#6b9a48" stroke-width="3.5"/>
+<path class="body" d="M92 104C76 118 70 150 74 178C77 202 96 216 122 216C146 216 160 202 160 180C160 160 156 142 148 128C138 112 112 98 92 104Z" fill="#8fbd56" stroke-width="4"/>
+<path d="M140 132C152 148 154 170 150 188C146 202 134 210 120 210C132 200 138 184 138 166C138 152 136 142 132 134Z" fill="#c2d456" stroke="none"/>
+<path class="crest" d="M92 106l-8-2 3 7-9-1 5 8-9 1 6 7-8 3 7 6" fill="#8fbd56" stroke-width="3.2"/>
+<path d="M88 132c8 4 14 2 20-4M84 152c10 5 18 3 26-4M86 172c8 4 16 3 22-2" fill="none" stroke="#e6b840" stroke-width="4"/>
+<path d="M98 120l4 2M96 140l5 1M95 162l5 0" fill="none" stroke="#ea9e5f" stroke-width="3.5"/>
+<path class="leg-near" d="M88 178c-8 10-6 26 10 30c8 2 14 4 14 8h14c4 0 4-5 0-6l-6-1c4-1 6-5 2-6l-8 1c-4-12-12-24-26-26Z" fill="#8fbd56" stroke-width="4"/>
+<path d="M124 208l2 6M118 209l1 6" fill="none" stroke-width="2.5"/>
+<path class="leg-front" d="M146 176c4 12 4 26 0 34h12c4 0 4-5 1-6l-5-1c3-1 4-5 1-5l-6 1c2-8 2-16 0-24Z" fill="#8fbd56" stroke-width="3.5"/>
+<circle class="eye-far" cx="186" cy="86" r="11" fill="#a6c958" stroke-width="3.5"/>
+<path class="head" d="M86 116C80 82 86 38 106 20C116 12 124 22 132 34C146 52 158 66 176 76C190 84 198 96 196 108C194 124 178 132 160 134C140 136 118 136 102 132C94 130 88 124 86 116Z" fill="#8fbd56" stroke-width="4"/>
+<path d="M98 112C96 86 98 52 108 32C112 46 116 66 126 80C110 86 102 98 98 112Z" fill="#a6c958" stroke="none" opacity=".9"/>
+<path d="M112 40l3 5M108 58l4 3M118 52l3 3M122 66l3 2M104 78l4 2" fill="none" stroke="#e6b840" stroke-width="3.5"/>
+<path d="M146 60l4 3M160 70l3 3" fill="none" stroke="#ea9e5f" stroke-width="3"/>
+<circle class="turret" cx="146" cy="95" r="27" fill="#a6c958" stroke-width="4"/>
+<path d="M126 84c6-8 16-12 26-10" fill="none" stroke="#e6b840" stroke-width="3.5"/>
+<g class="eye-open">
+<circle cx="150" cy="95" r="17" fill="#fbfbf2" stroke-width="3"/>
+<g class="pupil"><circle cx="155" cy="98" r="8.5" fill="#1d1208" stroke="none"/><circle cx="158" cy="94.5" r="2.8" fill="#fff" stroke="none"/></g>
+<circle class="lid" cx="150" cy="95" r="17" fill="#a6c958" stroke-width="3" transform="scale(1 0)" transform-origin="150 78"/>
+</g>
+<path class="alt eye-happy" d="M138 99c5-9 17-9 22 0" fill="none" stroke-width="4.5"/>
+<path class="alt brow" d="M134 70c8-5 18-6 26-2" fill="none" stroke-width="4"/>
+<circle cx="188" cy="101" r="2.2" fill="#2b1d0e" stroke="none"/>
+<path class="mouth-smile" d="M142 124c18 8 40 4 52-12" fill="none" stroke-width="3.5"/>
+<g class="alt mouth-open"><path d="M144 121c18 6 38 2 50-12c2 16-12 30-30 28c-10-1-16-8-20-16Z" fill="#a8403a" stroke-width="3.5"/><path d="M158 130c7-5 17-5 22 0c-7 5-15 5-22 0Z" fill="#e8806e" stroke="none"/></g>
+<path class="alt mouth-puzzled" d="M154 124c8-4 16 2 24-2c5-2 9-4 12-8" fill="none" stroke-width="3.5"/>
+<g class="arm-rest"><path d="M134 146C140 160 146 168 152 166" fill="none" stroke-width="15"/><path d="M134 146C140 160 146 168 152 166" fill="none" stroke="#8fbd56" stroke-width="9"/><circle cx="156" cy="165" r="6.5" fill="#8fbd56" stroke-width="3.2"/></g>
+<g class="alt arm-wave"><path d="M134 146C148 160 172 160 190 140" fill="none" stroke-width="15"/><path d="M134 146C148 160 172 160 190 140" fill="none" stroke="#8fbd56" stroke-width="9"/><circle cx="194" cy="135" r="6.5" fill="#8fbd56" stroke-width="3.2"/></g>
+<g class="alt arm-cheer"><path d="M94 140C82 132 72 118 66 100" fill="none" stroke-width="15"/><path d="M94 140C82 132 72 118 66 100" fill="none" stroke="#8fbd56" stroke-width="9"/><circle cx="64" cy="94" r="6.5" fill="#8fbd56" stroke-width="3.2"/></g>
+</g></g></svg>

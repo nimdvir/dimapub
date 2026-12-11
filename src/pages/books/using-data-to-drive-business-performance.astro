@@ -1,11 +1,11 @@
 ---
 import Galaxy from '../../components/Galaxy.astro';
 import Base from '../../layouts/Base.astro';
-import BookCover from '../../components/BookCover.astro';
 import Icon from '../../components/Icon.astro';
-import { site, book } from '../../data/site';
+import { site, book, edition2, jeffreydb } from '../../data/site';
+import Edition2Cover from '../../components/Edition2Cover.astro';
 import { differences, read, parts, appendices, faqs, arc, rhythm } from '../../data/book';
-import { img, media } from '../../lib/media';
+import { ogImage } from '../../lib/media';
 
 const bookUrl = `${site.url}/books/${book.slug}/`;
 const description =
@@ -23,7 +23,8 @@ const bookLd = {
   bookFormat: 'https://schema.org/EBook',
   inLanguage: 'en',
   url: bookUrl,
-  image: img(media.cover, 800),
+  image: edition2.coverStill(800),
+  bookEdition: edition2.label,
   educationalLevel: 'Undergraduate',
   learningResourceType: 'Textbook',
   audience: { '@type': 'EducationalAudience', educationalRole: ['student', 'teacher'] },
@@ -31,7 +32,7 @@ const bookLd = {
   about: ['Databases', 'SQL', 'Management information systems', 'Business intelligence', 'Data analytics'],
   keywords:
     'database textbook, SQL textbook, management information systems, MIS, business intelligence, relational databases, normalization, interactive textbook',
-  potentialAction: { '@type': 'ReadAction', target: book.readerUrl },
+  potentialAction: { '@type': 'ReadAction', target: edition2.readerUrl },
   hasPart: parts.flatMap((p) =>
     p.chapters.map((c) => ({
       '@type': 'Chapter',
@@ -58,7 +59,8 @@ const faqLd = {
   description={description}
   headerTone="night"
   ogType="book"
-  imageAlt={`Cover of ${book.title} by ${book.author}`}
+  image={ogImage('v1797019878/database-book-v2/General/edition-2-animated-cover_sr1xxi')}
+  imageAlt={edition2.coverAlt}
   breadcrumbs={[
     { name: 'Books', path: '/books/' },
     { name: book.title, path: `/books/${book.slug}/` },
@@ -73,7 +75,7 @@ const faqLd = {
     <Galaxy />
     <div class="container split">
       <div>
-        <p class="eyebrow reveal">Interactive textbook · {book.chapters} chapters</p>
+        <p class="eyebrow reveal">New · {edition2.label} · Interactive textbook</p>
         <h1 class="reveal" style="--d:.06s">{book.title}</h1>
         <p class="subtitle reveal" style="--d:.1s">{book.subtitle}</p>
         <p class="author reveal" style="--d:.12s">by {book.author}</p>
@@ -83,9 +85,13 @@ const faqLd = {
           recommendation they can stand behind.
         </p>
         <div class="cta-row reveal" style="--d:.2s">
-          <a class="btn gold" href={book.readerUrl} target="_blank" rel="noopener">Start reading <Icon name="external" size={16} /></a>
+          <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Read the {edition2.label} <Icon name="external" size={16} /></a>
           <a class="btn ghost" href="/contact/?topic=instructor">Request a review copy</a>
         </div>
+        <p class="ed-note reveal" style="--d:.22s">
+          Companion database: <a href="/jeffreydb/">{jeffreydb.name}</a>. Using the first edition?{' '}
+          <a href={book.readerUrl} target="_blank" rel="noopener">Open the 1st Edition reader</a>.
+        </p>
         <dl class="meta reveal" style="--d:.26s">
           <div><dt>Format</dt><dd>Interactive web book</dd></div>
           <div><dt>Works on</dt><dd>Laptop, tablet, phone</dd></div>
@@ -95,7 +101,7 @@ const faqLd = {
       </div>
       <div class="cover-wrap reveal" style="--d:.1s">
         <div class="glow" aria-hidden="true"></div>
-        <BookCover width={400} eager />
+        <Edition2Cover width={380} eager />
       </div>
     </div>
   </section>
@@ -372,7 +378,7 @@ const faqLd = {
           <h3>Read online</h3>
           <p class="price">{book.price ?? 'Through your course'}</p>
           <p>Open the interactive reader and sign in with the access your course or instructor provides.</p>
-          <a class="btn small" href={book.readerUrl} target="_blank" rel="noopener">Open the reader <Icon name="external" size={14} /></a>
+          <a class="btn small" href={edition2.readerUrl} target="_blank" rel="noopener">Open the reader <Icon name="external" size={14} /></a>
         </article>
         <article class="card access featured-access reveal" style="--d:.08s">
           <h3>Instructor review</h3>
@@ -420,7 +426,7 @@ const faqLd = {
         <Galaxy center={0.35} />
         <h2>Open it. Run a query. See for yourself.</h2>
         <div class="cta-row">
-          <a class="btn gold" href={book.readerUrl} target="_blank" rel="noopener">Start reading <Icon name="external" size={16} /></a>
+          <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Start reading <Icon name="external" size={16} /></a>
           <a class="btn ghost" href="/contact/?topic=adoption">Talk to us about your course</a>
         </div>
       </div>
@@ -453,6 +459,13 @@ const faqLd = {
     text-transform: uppercase;
     color: var(--gold-bright) !important;
     margin-bottom: 1.8em;
+  }
+  .ed-note {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+  }
+  .ed-note a {
+    color: var(--gold-bright);
   }
   .cta-row {
     display: flex;

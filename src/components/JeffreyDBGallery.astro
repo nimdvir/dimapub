@@ -1,0 +1,75 @@
+---
+// JeffreyDB screenshots (from the textbook reader's home page), each opening full size.
+import { jeffreydb } from '../data/site';
+---
+
+<div class="jdb-gallery">
+  {
+    jeffreydb.screens.map((s, i) => (
+      <figure class="reveal" style={`--d:${i * 0.06}s`}>
+        <a href={`/jeffreydb/${s.file}`} target="_blank" rel="noopener" aria-label={`Enlarge screenshot: ${s.title} (opens in a new tab)`}>
+          <img src={`/jeffreydb/${s.file}`} alt={`JeffreyDB interface: ${s.title}`} width="1440" height="900" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <strong>{s.title}</strong>
+          <span>{s.description}</span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+<p class="jdb-note">Example screens from the JDB development build, using synthetic sample data.</p>
+
+<style>
+  .jdb-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card);
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  figure:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  figure a {
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px 18px;
+  }
+  figcaption span {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .jdb-note {
+    margin: 14px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 860px) {
+    .jdb-gallery {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+  }
+</style>
