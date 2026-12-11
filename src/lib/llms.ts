@@ -1,6 +1,6 @@
 // Builds /llms.txt and /llms-full.txt: plain-text guides that help AI assistants and agents
 // understand the site (format: https://llmstxt.org). Content comes from the same data files as the pages.
-import { site, book } from '../data/site';
+import { site, book, edition2, jeffreydb } from '../data/site';
 import { differences, rhythm, read, parts, appendices, faqs } from '../data/book';
 
 const u = (path: string) => new URL(path, site.url).href;
@@ -10,6 +10,7 @@ const pages = [
   { title: 'Home', path: '/', note: 'Who Dima Publishing is and what it publishes.' },
   { title: 'Books', path: '/books/', note: 'The catalog of Dima Publishing titles.' },
   { title: book.title, path: `/books/${book.slug}/`, note: `${book.subtitle}: features, table of contents, FAQ.` },
+  { title: jeffreydb.name, path: '/jeffreydb/', note: `${jeffreydb.name} (${jeffreydb.short}), the virtual database that runs PostgreSQL in the browser.` },
   { title: 'Learn', path: '/learn/', note: 'How the books teach and how the interactive reader works.' },
   { title: 'Resources', path: '/resources/', note: 'Review copies, syllabus guides, labs, reader help, campus licensing.' },
   { title: 'About', path: '/about/', note: 'The press, its values, and how to publish with us.' },
@@ -30,7 +31,8 @@ export function llmsTxt() {
 Key facts:
 - Publisher: ${site.name}, an independent educational publisher. Website: ${site.url}/
 - Contact: ${site.email} or ${u('/contact/')}
-- Main title: ${book.title} (${book.chapters} chapters, ${book.format.toLowerCase()}), read online at ${book.readerUrl}
+- Main title: ${book.title}, ${edition2.label} (${book.format.toLowerCase()}), read online at ${edition2.readerUrl}; the 1st Edition reader stays at ${book.readerUrl}
+- Product: ${jeffreydb.name} (${jeffreydb.short}), the book's companion virtual database, at ${jeffreydb.url}
 - Pricing: ${book.price ?? 'course and individual pricing on request via the contact page'}
 - Instructors can request a review copy: ${u('/contact/?topic=instructor')}
 
@@ -41,7 +43,12 @@ ${pages.map((p) => `- [${p.title}](${u(p.path)}): ${p.note}`).join('\n')}
 ## Books
 
 - [${book.title}](${bookUrl}): ${book.subtitle}. ${book.chapters} chapters across four parts, with SQL that runs in the browser, two running case systems, labs and reading assessments.
-- [Interactive reader](${book.readerUrl}): where students read the book and run SQL.
+- [${edition2.label} reader](${edition2.readerUrl}): where students read the new edition and run SQL.
+- [1st Edition reader](${book.readerUrl}): the previous edition.
+
+## Products
+
+- [${jeffreydb.name}](${u('/jeffreydb/')}): ${jeffreydb.summary} Open it at ${jeffreydb.url}.
 
 ## Optional
 
@@ -73,7 +80,9 @@ ${site.name} is an independent educational publisher. It makes books, interactiv
 - Courses: introductory database or MIS courses; also Accounting Information Systems, business analytics and applied SQL
 - Pricing: ${book.price ?? 'course and individual pricing on request'}
 - Book page: ${bookUrl}
-- Read it: ${book.readerUrl}
+- Edition: ${edition2.label} (new), read it at ${edition2.readerUrl}
+- 1st Edition reader: ${book.readerUrl}
+- Companion database: ${jeffreydb.name} (${jeffreydb.short}), ${u('/jeffreydb/')}
 - Review copy for instructors: ${u('/contact/?topic=instructor')}
 
 A database course for people who will make decisions with data, not just store it. Students write real SQL from the first weeks, build two complete systems, and finish able to turn rows of data into a recommendation they can defend.
@@ -107,10 +116,14 @@ ${appendices.map((a) => `- ${a.title}: ${a.note}`).join('\n')}
 
 ${faqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n')}
 
+## ${jeffreydb.name} (${jeffreydb.short})
+
+${jeffreydb.tagline} ${jeffreydb.summary} It is the companion tool of ${book.title}, ${edition2.label}, and is optional. Open it at ${jeffreydb.url}; product page ${u('/jeffreydb/')}.
+
 ## Resources
 
 - Instructors: review copy, chapter map and syllabus guide (16 chapters mapped to a 15-week semester, plus shorter paths), transfer labs, Reading Assessment Tests and grading guidance. Request at ${u('/contact/?topic=instructor')}.
-- Students: open the reader at ${book.readerUrl}; get reader help at ${u('/contact/?topic=support')}.
+- Students: open the ${edition2.label} reader at ${edition2.readerUrl} and ${jeffreydb.name} at ${jeffreydb.url}; get reader help at ${u('/contact/?topic=support')}.
 - Programs and partners: section, department and institutional licensing at ${u('/contact/?topic=bulk')}.
 
 ## Contact

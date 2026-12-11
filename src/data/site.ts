@@ -18,6 +18,7 @@ export const site = {
 
 export const nav = [
   { label: 'Books', href: '/books/' },
+  { label: 'JeffreyDB', href: '/jeffreydb/' },
   { label: 'Learn', href: '/learn/' },
   { label: 'Resources', href: '/resources/' },
   { label: 'About', href: '/about/' },
@@ -34,4 +35,32 @@ export const book = {
   // Set a price (for example '$59') to show it on the book page; leave null to show "request pricing".
   price: null as string | null,
   readerUrl: site.readerUrl,
+};
+
+// The second edition of the textbook, in its own reader.
+const COVER2 = 'https://res.cloudinary.com/dkndq6lyz/image/upload';
+const COVER2_ID = 'v1797019878/database-book-v2/General/edition-2-animated-cover_sr1xxi';
+export const edition2 = {
+  label: '2nd Edition',
+  readerUrl: 'https://dbook.dimapub.com/',
+  // Animated SVG cover (1536 × 2048) and a still JPEG for reduced motion and social previews.
+  cover: `${COVER2}/${COVER2_ID}.svg`,
+  coverStill: (width: number) => `${COVER2}/c_scale,w_${width}/f_auto/q_auto/${COVER2_ID}.png`,
+  coverAlt: `Cover of ${book.title}, 2nd Edition, by ${book.author}`,
+};
+
+// JeffreyDB (JDB): the textbook's companion database, a product of its own.
+export const jeffreydb = {
+  name: 'JeffreyDB',
+  short: 'JDB',
+  url: 'https://jdb.dimapub.com/',
+  tagline: 'The virtual database that shows its work.',
+  summary:
+    'Learn databases by building them. Create tables, connect relationships, and design queries visually while seeing the PostgreSQL behind your actions. Work with sample data or bring your own files, right in your browser.',
+  logo: '/jeffreydb/logo.svg',
+  screens: [
+    { file: 'table-designer.png', title: 'Design tables', description: 'Define fields and keys, and see the SQL that creates them.' },
+    { file: 'relationships.png', title: 'Connect your data', description: 'Explore how related tables fit together in a database.' },
+    { file: 'query-designer.png', title: 'Build queries visually', description: 'Select fields and criteria, and examine the generated SQL.' },
+  ],
 };
