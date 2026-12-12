@@ -1,0 +1,208 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import JeffreyArt from '../components/JeffreyArt.astro';
+import { site, book, edition2, jeffreydb, courseware } from '../data/site';
+
+const description =
+  'The interactive courseware platform behind Dima Publishing’s textbook: readings, live SQL, labs, reading checks and auto-gradable assessments, adaptable to other courses.';
+
+const built = [
+  { icon: 'book', title: 'Interactive reading', body: 'Chapters with figures, animations, key terms and worked examples, readable on a laptop, tablet or phone.' },
+  { icon: 'query', title: 'Live code in the page', body: 'Students run and change real SQL right where they read, with no setup.' },
+  { icon: 'layers', title: 'Labs and projects', body: 'Hands-on labs and a guided semester project, with datasets and starter files to download.' },
+  { icon: 'check', title: 'Reading checks and assessments', body: 'Reading Assessment Tests and auto-gradable lab assessments, with guidance for grading.' },
+  { icon: 'spark', title: 'AI in the labs', body: 'AI agents built into the labs, so students learn to work with AI responsibly, not around it.' },
+  { icon: 'refresh', title: 'Ongoing updates', body: 'Corrections and new material reach every student without a new printing.' },
+];
+
+const steps = [
+  { n: '01', title: 'Talk to us', body: 'Tell us about your course, your students and what you teach with today.' },
+  { n: '02', title: 'Map the course', body: 'Together we decide which readings, labs and checks the course needs, week by week.' },
+  { n: '03', title: 'Adapt the elements', body: 'We fit the platform’s interactive pieces to your subject, tools and assignments.' },
+  { n: '04', title: 'Pilot and refine', body: 'Run it with a section, see where students get stuck, and improve it before the next term.' },
+];
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: courseware.name,
+  url: `${site.url}/courseware/`,
+  description,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web browser',
+  publisher: { '@id': `${site.url}/#organization`, '@type': 'Organization', name: site.name, url: `${site.url}/` },
+};
+---
+
+<Base
+  title={courseware.name}
+  description={description}
+  breadcrumbs={[
+    { name: 'Products', path: '/products/' },
+    { name: courseware.name, path: '/courseware/' },
+  ]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />
+
+  <!-- ============ HERO ============ -->
+  <section class="cw-hero grain">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow reveal">Product · For instructors and programs</p>
+        <h1 class="reveal" style="--d:.06s">Interactive <em class="gold">courseware</em>, built for your course.</h1>
+        <p class="lede reveal" style="--d:.12s">{courseware.summary}</p>
+        <div class="cta-row reveal" style="--d:.18s">
+          <a class="btn" href="/contact/?topic=partnerships">Talk to us about your course <Icon name="arrow" size={18} /></a>
+          <a class="btn ghost" href={courseware.demoUrl} target="_blank" rel="noopener">See it live <Icon name="external" size={16} /></a>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <JeffreyArt name="loading" width={420} eager />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILT IN ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What’s built in</p>
+        <h2>Reading, practice and feedback, <em class="gold">in one place</em>.</h2>
+      </div>
+      <div class="grid cols-3">
+        {
+          built.map((b, i) => (
+            <article class="card reveal" style={`--d:${(i % 3) * 0.06}s`}>
+              <span class="ico"><Icon name={b.icon} size={24} /></span>
+              <h3>{b.title}</h3>
+              <p>{b.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section tight on-paper-2">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Bring it to your course</p>
+        <h2>From one textbook to your courseware.</h2>
+        <p class="lede">
+          The platform started with a database course, but its pieces are not tied to databases. If you teach a
+          course that would work better as reading, practice and feedback in one place, we can adapt it.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="reveal" style={`--d:${i * 0.06}s`}>
+              <span class="n">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LIVE EXAMPLE ============ -->
+  <section class="section">
+    <div class="container split example">
+      <div class="reveal">
+        <JeffreyArt name="reading" width={300} />
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <p class="eyebrow">See a live example</p>
+        <h2>{book.title}, {edition2.label}.</h2>
+        <p class="lede">
+          Our database textbook runs on the platform today, with labs, reading checks and its companion database,{' '}
+          <a href="/jeffreydb/">{jeffreydb.name}</a>. Open it to see what your students would get.
+        </p>
+        <div class="cta-row">
+          <a class="btn gold" href={edition2.readerUrl} target="_blank" rel="noopener">Open the {edition2.label} <Icon name="external" size={16} /></a>
+          <a class="btn ghost" href="/contact/?topic=partnerships">Ask about a pilot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cw-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 8vw, 110px) 0 clamp(48px, 7vw, 96px);
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(800px 480px at 85% 40%, rgba(22, 94, 110, 0.12), transparent 70%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .ico {
+    display: inline-grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--gold-wash);
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+  }
+  .card p,
+  .steps p {
+    color: var(--ink-soft);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    padding: 26px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .steps .n {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--gold-deep);
+  }
+  .steps h3 {
+    margin: 10px 0 8px;
+  }
+  .example {
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

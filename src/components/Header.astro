@@ -8,7 +8,11 @@ interface Props {
 }
 const { tone = 'paper' } = Astro.props;
 const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const isActive = (href: string) => {
+  const item = nav.find((n) => n.href === href);
+  const prefixes = item?.match ?? [href];
+  return path === href || (href !== '/' && prefixes.some((p) => path.startsWith(p)));
+};
 ---
 
 <header class:list={['site-header', tone]} data-header data-tone={tone}>

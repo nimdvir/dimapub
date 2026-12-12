@@ -5,6 +5,7 @@ import LoopMedia from '../components/LoopMedia.astro';
 import Icon from '../components/Icon.astro';
 import Diamond from '../components/Diamond.astro';
 import Edition2Cover from '../components/Edition2Cover.astro';
+import JeffreyArt from '../components/JeffreyArt.astro';
 import { site, book, edition2, jeffreydb } from '../data/site';
 import { media } from '../lib/media';
 
@@ -21,10 +22,10 @@ const marquee = [
 
 const doors = [
   { host: 'dimapub.com', label: 'Publishing', body: 'Our home: titles, news and how we work.', href: '/', here: true },
-  { host: 'dimapub.com/books', label: 'Books', body: 'The full catalog of Dima titles.', href: '/books/' },
+  { host: 'dimapub.com/products', label: 'Products', body: 'Our textbook, courseware platform and JeffreyDB.', href: '/products/' },
   { host: 'dbook.dimapub.com', label: 'Read', body: 'The 2nd Edition in our interactive reader.', href: edition2.readerUrl, external: true },
   { host: 'dimapub.com/jeffreydb', label: 'JeffreyDB', body: 'Our virtual database, in the browser.', href: '/jeffreydb/' },
-  { host: 'dimapub.com/learn', label: 'Learning platform', body: 'How our books teach, and what comes next.', href: '/learn/' },
+  { host: 'dimapub.com/courseware', label: 'Courseware platform', body: 'Our interactive platform, adaptable to your course.', href: '/courseware/' },
   { host: 'dimapub.com/resources', label: 'Resources', body: 'For instructors, students and programs.', href: '/resources/' },
 ];
 ---
@@ -44,8 +45,8 @@ const doors = [
           they will actually do.
         </p>
         <div class="cta-row reveal" style="--d:.24s">
-          <a class="btn" href="/books/">
-            Explore our books <Icon name="arrow" size={18} />
+          <a class="btn" href="/products/">
+            Explore our products <Icon name="arrow" size={18} />
           </a>
           <a class="btn ghost" href="/about/">About us</a>
         </div>
@@ -65,8 +66,9 @@ const doors = [
       <article class="announce reveal">
         <div class="announce-cover">
           <a href={edition2.readerUrl} target="_blank" rel="noopener" aria-label={`Read ${book.title}, ${edition2.label} (opens in a new tab)`}>
-            <Edition2Cover width={300} />
+            <Edition2Cover width={220} />
           </a>
+          <JeffreyArt name="reading" width={220} decorative />
         </div>
         <div class="announce-copy">
           <p class="eyebrow">Just published · {edition2.label}</p>
@@ -117,7 +119,7 @@ const doors = [
           <h3>Interactive textbooks</h3>
           <p>Reading, practice and feedback in one place. Run the code, check your understanding, and see the idea work.</p>
           <div class="textbook-links">
-            <a class="text-link" href={site.readerUrl} target="_blank" rel="noopener">Try the reader</a>
+            <a class="text-link" href="/courseware/">The courseware platform</a>
             <a class="text-link" href="/using-data-prospectus/">View the book prospectus</a>
           </div>
         </article>
@@ -386,7 +388,7 @@ const doors = [
   /* ---------- new edition ---------- */
   .announce {
     display: grid;
-    grid-template-columns: 0.7fr 1.3fr;
+    grid-template-columns: 0.95fr 1.05fr;
     gap: clamp(28px, 5vw, 72px);
     align-items: center;
     padding: clamp(28px, 5vw, 60px);
@@ -396,6 +398,12 @@ const doors = [
       radial-gradient(600px 420px at 0% 50%, rgba(220, 182, 94, 0.22), transparent 70%),
       var(--card);
     box-shadow: var(--shadow);
+  }
+  .announce-cover {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: end;
   }
   .announce-cover a {
     display: block;
@@ -412,7 +420,7 @@ const doors = [
       grid-template-columns: 1fr;
     }
     .announce-cover {
-      max-width: 240px;
+      max-width: 420px;
       margin-inline: auto;
     }
   }
